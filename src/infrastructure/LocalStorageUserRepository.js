@@ -1,0 +1,11 @@
+export class LocalStorageUserRepository {
+  save(user) {
+    const users = JSON.parse(localStorage.getItem("users") || "[]");
+    users.push(user);
+    localStorage.setItem("users", JSON.stringify(users));
+  }
+
+  getAll() {
+    return JSON.parse(localStorage.getItem("users") || "[]");
+  }
+}
